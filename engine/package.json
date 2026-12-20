@@ -1,6 +1,6 @@
 {
   "name": "bol-studio-premiere-engine",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "description": "Local-only Hinglish transcription engine for the Bol Studio Premiere Pro plugin (zero Python, zero cloud inference).",

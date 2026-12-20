@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T19:59:13.624Z",
+  "generatedAt": "2026-12-20T20:14:05.701Z",
   "count": 9,
   "templates": [
     {
@@ -276,7 +276,7 @@
       "category": "Premium text",
       "file": "Premium text/White Pill.mogrt",
       "thumb": "thumbs/premium-text-white-pill.png",
-      "sizeBytes": 50681,
+      "sizeBytes": 21624,
       "engine": "ae",
       "apiVersion": "2.3",
       "width": 1080,
@@ -291,7 +291,7 @@
       "textFields": [
         {
           "index": 0,
-          "id": "e0a6dd62-d1fd-40dc-a1cc-80a9e674303c",
+          "id": "b2118b9d-947a-481f-8b7e-3c6dbf6c9182",
           "uiName": "Caption Text",
           "defaultText": "aaj kamaal trick",
           "fontEdit": true,
