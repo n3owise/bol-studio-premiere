@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 /**
- * Builds a self-contained Windows x64 zip bundle (designed to run on Windows /
- * GitHub Actions `windows-latest` runner so win-x64 native addons are installed):
- *   premiere-plugin/dist/BolStudio-Premiere-<version>-win-x64.zip
+ * Builds a self-contained Windows x64 Setup EXE installer via Inno Setup (iscc):
+ *   dist/BolStudio-Premiere-<version>-win-x64-Setup.exe
+ *
+ * Designed to run on Windows (or GitHub Actions `windows-latest` runner) so
+ * win-x64 native addons (sherpa-onnx-win-x64, @napi-rs/canvas-win32-x64-msvc),
+ * node.exe, and static ffmpeg.exe are bundled cleanly.
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -19,56 +22,87 @@ const EXT_STAGE = join(STAGE_ROOT, EXT_ID);
 
 const cdnCfg = JSON.parse(readFileSync(join(PLUGIN_ROOT, 'cdn.config.json'), 'utf8'));
 const VERSION = cdnCfg.currentVersion || '0.1.0';
-const ZIP_PATH = join(DIST_DIR, `BolStudio-Premiere-${VERSION}-win-x64.zip`);
+const EXE_NAME = `BolStudio-Premiere-${VERSION}-win-x64-Setup.exe`;
+const EXE_PATH = join(DIST_DIR, EXE_NAME);
 
-function writeWindowsScripts() {
-  const installBat = `@echo off
-setlocal
-set "SRC=%~dp0${EXT_ID}"
-set "DEST=%APPDATA%\\Adobe\\CEP\\extensions\\${EXT_ID}"
+function findIscc() {
+  const candidates = [
+    'C:\\Program Files (x86)\\Inno Setup 6\\ISCC.exe',
+    'C:\\Program Files\\Inno Setup 6\\ISCC.exe',
+  ];
+  for (const c of candidates) {
+    if (existsSync(c)) return c;
+  }
+  try {
+    const out = execFileSync('where', ['iscc'], { encoding: 'utf8' }).trim().split(/\r?\n/)[0];
+    if (out && existsSync(out)) return out;
+  } catch {
+    // Not found
+  }
+  return null;
+}
 
-echo.
-echo ==============================================
-echo   Bol Studio Captions v${VERSION} Installer
-echo   Premiere Pro 26+ (Windows x64)
-echo ==============================================
-echo.
+function writeInnoScript(issPath) {
+  const srcEsc = EXT_STAGE.replace(/\//g, '\\');
+  const outEsc = DIST_DIR.replace(/\//g, '\\');
+  const baseName = EXE_NAME.replace(/\.exe$/i, '');
 
-curl -s -X POST http://127.0.0.1:47891/api/shutdown >nul 2>&1
-if exist "%DEST%" rmdir /s /q "%DEST%"
-mkdir "%APPDATA%\\Adobe\\CEP\\extensions" 2>nul
-xcopy "%SRC%" "%DEST%" /E /I /H /Y >nul
+  const iss = `; Bol Studio Captions Installer (Inno Setup 6)
+[Setup]
+AppId={{8D6B5E2A-4D7E-4D1C-9B2B-B01570D10001}
+AppName=Bol Studio Captions
+AppVersion=${VERSION}
+AppPublisher=Bol Studio
+DefaultDirName={userappdata}\\Adobe\\CEP\\extensions\\${EXT_ID}
+DisableDirPage=yes
+DisableProgramGroupPage=yes
+PrivilegesRequired=lowest
+OutputDir=${outEsc}
+OutputBaseFilename=${baseName}
+Compression=lzma2/normal
+SolidCompression=yes
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+UninstallDisplayName=Bol Studio Captions (Premiere Pro 26+)
 
-reg add HKCU\\Software\\Adobe\\CSXS.11 /v PlayerDebugMode /t REG_SZ /d 1 /f >nul
-reg add HKCU\\Software\\Adobe\\CSXS.12 /v PlayerDebugMode /t REG_SZ /d 1 /f >nul
-reg add HKCU\\Software\\Adobe\\CSXS.13 /v PlayerDebugMode /t REG_SZ /d 1 /f >nul
+[Files]
+Source: "${srcEsc}\\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
-echo DONE!
-echo   1. Restart Premiere Pro 26+
-echo   2. Open Window -^> Extensions -^> Bol Studio Captions
-echo   3. Open the Models tab and download Hinglish Swift (~160 MB)
-echo.
-pause
+[Registry]
+Root: HKCU; Subkey: "Software\\Adobe\\CSXS.11"; ValueType: string; ValueName: "PlayerDebugMode"; ValueData: "1"; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\\Adobe\\CSXS.12"; ValueType: string; ValueName: "PlayerDebugMode"; ValueData: "1"; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\\Adobe\\CSXS.13"; ValueType: string; ValueName: "PlayerDebugMode"; ValueData: "1"; Flags: uninsdeletevalue
+
+[Run]
+Filename: "curl.exe"; Parameters: "-s -X POST http://127.0.0.1:47891/api/shutdown"; Flags: runhidden waituntilterminated skipifsilent
+
+[Code]
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if CurStep = ssPostInstall then
+  begin
+    if not WizardSilent then
+      MsgBox('Bol Studio Captions v${VERSION} is installed!' + #13#10 + #13#10 +
+             'Next steps:' + #13#10 +
+             '1. Restart Adobe Premiere Pro 26+' + #13#10 +
+             '2. Open Window -> Extensions -> Bol Studio Captions' + #13#10 +
+             '3. Open the Models tab and download Hinglish Swift (~160 MB)',
+             mbInformation, MB_OK);
+  end;
+end;
 `;
-
-  const uninstallBat = `@echo off
-setlocal
-set "DEST=%APPDATA%\\Adobe\\CEP\\extensions\\${EXT_ID}"
-curl -s -X POST http://127.0.0.1:47891/api/shutdown >nul 2>&1
-if exist "%DEST%" rmdir /s /q "%DEST%"
-echo Removed Bol Studio extension from Premiere Pro.
-echo Downloaded models remain in %%LOCALAPPDATA%%\\BolStudio\\models
-pause
-`;
-
-  writeFileSync(join(STAGE_ROOT, 'Install Bol Studio.bat'), installBat.replace(/\n/g, '\r\n'), 'utf8');
-  writeFileSync(join(STAGE_ROOT, 'Uninstall Bol Studio.bat'), uninstallBat.replace(/\n/g, '\r\n'), 'utf8');
+  writeFileSync(issPath, iss.replace(/\n/g, '\r\n'), 'utf8');
 }
 
 function main() {
   if (process.platform !== 'win32') {
-    throw new Error('package-win.mjs must run on Windows (or via GitHub Actions windows-latest) so win-x64 native addons are included.');
+    throw new Error('package-win.mjs must run on Windows (or via GitHub Actions windows-latest).');
   }
+  const iscc = findIscc();
+  if (!iscc) {
+    throw new Error('Inno Setup compiler (ISCC.exe) not found. Install Inno Setup 6 first.');
+  }
+
   mkdirSync(DIST_DIR, { recursive: true });
   rmSync(STAGE_ROOT, { recursive: true, force: true });
   mkdirSync(EXT_STAGE, { recursive: true });
@@ -89,8 +123,9 @@ function main() {
 
   const tmp = mkdtempSync(join(tmpdir(), 'bol-ff-win-'));
   try {
-    execFileSync('npm.cmd', ['init', '-y'], { cwd: tmp, stdio: 'ignore' });
-    execFileSync('npm.cmd', ['install', '--no-audit', '--no-fund', 'ffmpeg-static@5.3.0'], { cwd: tmp, stdio: 'inherit' });
+    // Node 22+ on Windows requires shell: true for .cmd wrappers.
+    execFileSync('npm.cmd', ['init', '-y'], { cwd: tmp, shell: true, stdio: 'ignore' });
+    execFileSync('npm.cmd', ['install', '--no-audit', '--no-fund', 'ffmpeg-static@5.3.0'], { cwd: tmp, shell: true, stdio: 'inherit' });
     const ffPath = execFileSync(process.execPath, ['-e', 'console.log(require("ffmpeg-static"))'], { cwd: tmp, encoding: 'utf8' }).trim();
     if (!ffPath || !existsSync(ffPath)) throw new Error('ffmpeg-static failed on Windows.');
     cpSync(ffPath, join(binDir, 'ffmpeg.exe'));
@@ -98,24 +133,22 @@ function main() {
     rmSync(tmp, { recursive: true, force: true });
   }
 
-  writeWindowsScripts();
-  rmSync(ZIP_PATH, { force: true });
-  execFileSync('powershell', [
-    '-NoProfile', '-Command',
-    `Compress-Archive -Path '${STAGE_ROOT}\\*' -DestinationPath '${ZIP_PATH}' -Force`,
-  ], { stdio: 'inherit' });
+  const issPath = join(STAGE_ROOT, 'bol-studio.iss');
+  writeInnoScript(issPath);
+  rmSync(EXE_PATH, { force: true });
+  execFileSync(iscc, [issPath], { stdio: 'inherit' });
 
-  const sizeBytes = statSync(ZIP_PATH).size;
-  const sha = createHash('sha256').update(readFileSync(ZIP_PATH)).digest('hex');
-  writeFileSync(`${ZIP_PATH}.sha256.json`, JSON.stringify({
-    file: ZIP_PATH.split(/[\\/]/).pop(),
+  const sizeBytes = statSync(EXE_PATH).size;
+  const sha = createHash('sha256').update(readFileSync(EXE_PATH)).digest('hex');
+  writeFileSync(`${EXE_PATH}.sha256.json`, JSON.stringify({
+    file: EXE_NAME,
     version: VERSION,
     platform: 'win32-x64',
     sizeBytes,
     sha256: sha,
     builtAt: new Date().toISOString(),
   }, null, 2) + '\n', 'utf8');
-  console.log(`\nWindows bundle ready: ${ZIP_PATH} (${(sizeBytes / 1e6).toFixed(1)} MB)`);
+  console.log(`\nWindows EXE installer ready: ${EXE_PATH} (${(sizeBytes / 1e6).toFixed(1)} MB)`);
 }
 
 main();

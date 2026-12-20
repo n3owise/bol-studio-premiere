@@ -20,6 +20,8 @@ jobs:
       - name: Install engine dependencies (darwin-arm64)
         working-directory: engine
         run: npm install
+      - name: Install FFmpeg for tests
+        run: brew install ffmpeg
       - name: Run engine tests
         working-directory: engine
         run: npm test
@@ -43,15 +45,22 @@ jobs:
       - name: Install engine dependencies (win-x64)
         working-directory: engine
         run: npm install
-      - name: Build Windows x64 installer zip
+      - name: Ensure Inno Setup compiler (iscc)
+        shell: pwsh
+        run: |
+          if (-not (Get-Command iscc -ErrorAction SilentlyContinue)) {
+            choco install innosetup -y --no-progress
+            echo "C:\Program Files (x86)\Inno Setup 6" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          }
+      - name: Build Windows x64 Setup EXE
         run: node scripts/package-win.mjs
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v4
         with:
-          name: win-x64-zip
+          name: win-x64-exe
           path: |
-            dist/*.zip
-            dist/*.zip.sha256.json
+            dist/*.exe
+            dist/*.exe.sha256.json
 
   publish-release:
     needs: [build-mac-arm64, build-win-x64]
@@ -68,10 +77,11 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          generate_release_notes: true
+          name: Bol Studio Captions ${{ github.ref_name }}
+          body_path: RELEASE_NOTES.md
           files: |
             dist/*.dmg
-            dist/*.zip
+            dist/*.exe
             dist/*.sha256.json
             dist/r2/releases/latest.json
             dist/r2/styles/styles.json

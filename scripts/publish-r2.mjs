@@ -105,7 +105,7 @@ function main() {
       url: baseUrl ? `${baseUrl}/releases/${m.file}` : `https://github.com/${cdnCfg.githubRepo}/releases/download/v${version}/${m.file}`,
     };
   }
-  const winMeta = join(distDir, `BolStudio-Premiere-${version}-win-x64.zip.sha256.json`);
+  const winMeta = join(distDir, `BolStudio-Premiere-${version}-win-x64-Setup.exe.sha256.json`);
   if (existsSync(winMeta)) {
     const w = JSON.parse(readFileSync(winMeta, 'utf8'));
     assets.winX64 = {
