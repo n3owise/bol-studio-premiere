@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "note": "To switch off Hugging Face to your own CDN (e.g. Cloudflare R2), upload the exact files listed below preserving paths and change baseUrl in each model entry (or set BOL_MODEL_BASE_URL env var). Keep sha256 identical.",
+  "models": [
+    {
+      "id": "hi-hinglish-swift",
+      "name": "Hinglish Swift (Fast)",
+      "description": "Lightweight int8 Roman Hinglish specialist. Best first download for quick CPU transcription on Mac & Windows.",
+      "recommended": true,
+      "engine": "sherpa-whisper",
+      "script": "roman",
+      "language": "hi",
+      "repo": "parismitaglobalsolutions/indicconformer-sherpa-onnx",
+      "revision": "9721eb71eea141fae0982cfcdb9dd2e3d4953c4a",
+      "baseUrl": "https://huggingface.co/parismitaglobalsolutions/indicconformer-sherpa-onnx/resolve/9721eb71eea141fae0982cfcdb9dd2e3d4953c4a/hi-hinglish-swift",
+      "totalBytes": 160719803,
+      "files": [
+        {
+          "name": "encoder.int8.onnx",
+          "size": 29122029,
+          "sha256": "817f10919051ba8c784935a54da22683fceefd45a8c3547e68369204fc36c5ff"
+        },
+        {
+          "name": "decoder.int8.onnx",
+          "size": 130781044,
+          "sha256": "19e88530a38a00af1744bc2c9340e72d4687f017e19b37b1b6c69c2b5128fc12"
+        },
+        {
+          "name": "tokens.txt",
+          "size": 816730,
+          "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"
+        }
+      ]
+    },
+    {
+      "id": "hi-hinglish-apex",
+      "name": "Hinglish Apex (Best Accuracy)",
+      "description": "Larger int8 Whisper-large-v3-turbo-derived Roman Hinglish specialist. Higher accuracy on fast speech and mixed English.",
+      "recommended": false,
+      "engine": "sherpa-whisper",
+      "script": "roman",
+      "language": "hi",
+      "repo": "parismitaglobalsolutions/indicconformer-sherpa-onnx",
+      "revision": "9721eb71eea141fae0982cfcdb9dd2e3d4953c4a",
+      "baseUrl": "https://huggingface.co/parismitaglobalsolutions/indicconformer-sherpa-onnx/resolve/9721eb71eea141fae0982cfcdb9dd2e3d4953c4a/hi-hinglish-apex",
+      "totalBytes": 1036686586,
+      "files": [
+        {
+          "name": "encoder.int8.onnx",
+          "size": 674716505,
+          "sha256": "a4858a32b0b6b9baa142ea3980e40dcf28a92ceed599e7adfb295826b902f2ea"
+        },
+        {
+          "name": "decoder.int8.onnx",
+          "size": 361153351,
+          "sha256": "43420ffc365cd95e78cc07b3729a75b9c413a953798faa7066cfcbb9261927bb"
+        },
+        {
+          "name": "tokens.txt",
+          "size": 816730,
+          "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"
+        }
+      ]
+    }
+  ]
+}

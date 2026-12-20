@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-20T10:54:09.968Z",
+  "count": 8,
+  "templates": [
+    {
+      "id": "premium-text-coovetica-waving-of",
+      "name": "Coovetica Waving of",
+      "category": "Premium text",
+      "file": "Premium text/Coovetica Waving of.mogrt",
+      "thumb": "thumbs/premium-text-coovetica-waving-of.png",
+      "sizeBytes": 1351025,
+      "engine": "ae",
+      "apiVersion": "2.2",
+      "width": 1920,
+      "height": 1080,
+      "aspect": "16:9",
+      "fps": 60,
+      "durationSec": 4.183,
+      "responsiveTime": true,
+      "devanagariReady": false,
+      "textFieldCount": 2,
+      "splitMode": "balanced",
+      "textFields": [
+        {
+          "index": 0,
+          "id": "b8d9fc6b-490d-427b-a36f-40a9eee19b22",
+          "uiName": "coolvetica",
+          "defaultText": "coolvetica",
+          "fontEdit": true,
+          "fontSizeEdit": true,
+          "fauxStyleEdit": true,
+          "defaultFont": "Poppins-ExtraBold",
+          "defaultFontSize": 211
+        },
+        {
+          "index": 1,
+          "id": "27cf1568-2b6f-4fd9-a73b-e6d42eb19ebc",
+          "uiName": "wavingof",
+          "defaultText": "wavingof",
+          "fontEdit": true,
+          "fontSizeEdit": true,
+          "fauxStyleEdit": true,
+          "defaultFont": "Poppins-ExtraBold",
+          "defaultFontSize": 211
+        }
+      ],
+      "usedFonts": [
+        "Poppins-ExtraBold"
+      ]
+    },
+    {
+      "id": "premium-text-ocean-waves",
+      "name": "Ocean Waves",
+      "category": "Premium text",
+      "file": "Premium text/Ocean Waves.mogrt",
+      "thumb": "thumbs/premium-text-ocean-waves.png",
+      "sizeBytes": 301518,
+      "engine": "ae",
+      "apiVersion": "2.2",
+      "width": 1080,
+      "height": 1920,
+      "aspect": "9:16",
+      "fps": 60,
+      "durationSec": 3.833,
+      "responsiveTime": true,
+      "devanagariReady": false,
+      "textFieldCount": 2,
+      "splitMode": "balanced",
+      "textFields": [
+        {
+          "index": 0,
+          "id": "a83a0801-bf84-4740-b567-a261b117c215",
+          "uiName": "Bhanu",
+          "defaultText": "Ocean",
+          "fontEdit": true,
+          "fontSizeEdit": true,
+          "fauxStyleEdit": true,
+          "defaultFont": "Poppins-Bold",
+          "defaultFontSize": 91
+        },
+        {
+          "index": 1,
+          "id": "b22e8de8-6b96-4115-b58c-0e6dc1185b21",
+          "uiName": "Prakash",
+          "defaultText": "Waves",
+          "fontEdit": true,
+          "fontSizeEdit": true,
+          "fauxStyleEdit": true,
+          "defaultFont": "Poppins-Bold",
+          "defaultFontSize": 91
+        }
+      ],
+      "usedFonts": [
+        "Poppins-Bold"
+      ]
+    },
+    {
+      "id": "premium-text-rock-solidance",
+      "name": "Rock Solidance",
+      "category": "Premium text",
+      "file": "Premium text/Rock Solidance.mogrt",
+      "thumb": "thumbs/premium-text-rock-solidance.png",
+      "sizeBytes": 1996402,
+      "engine": "ae",
+      "apiVersion": "2.2",
+      "width": 1920,
+      "height": 1080,
+      "aspect": "16:9",
+      "fps": 60,
+      "durationSec": 6.017,
+      "responsiveTime": true,
+      "devanagariReady": false,
+      "textFieldCount": 2,
+      "splitMode": "contrast",
+      "textFields": [
+        {
+          "index": 0,
+          "id": "8b7fa065-abc6-4f50-b96c-67ae7a278b20",
+          "uiName": "ROCK",
+          "defaultText": "ROCK",
+          "fontEdit": true,
+          "fontSizeEdit": true,
+          "fauxStyleEdit": true,
+          "defaultFont": "Coolvetica-Cond",
+          "defaultFontSize": 115
+        },
+        {
+          "index": 1,
+          "id": "ba8ba5f0-a57f-4468-8ce7-4025794530fd",
+          "uiName": "Solidance",
+          "defaultText": "Solidance",
+          "fontEdit": true,
+          "fontSizeEdit": true,
+          "fauxStyleEdit": true,
+          "defaultFont": "EdwardianScriptITC",
+          "defaultFontSize": 115
+        }
+      ],
+      "usedFonts": [
+        "Coolvetica-Cond",
+        "EdwardianScriptITC"
+      ]
+    },
+    {
+      "id": "premium-text-santhosham",
+      "name": "Santhosham",
+      "category": "Premium text",
+      "file": "Premium text/Santhosham.mogrt",
+      "thumb": "thumbs/premium-text-santhosham.png",
+      "sizeBytes": 341231,
+      "engine": "ae",
+      "apiVersion": "2.2",
+      "width": 1920,
+      "height": 1080,
+      "aspect": "16:9",
+      "fps": 60,
+      "durationSec": 3.833,
+      "responsiveTime": true,
+      "devanagariReady": false,
+      "textFieldCount": 1,
+      "splitMode": "single",
+      "textFields": [
+        {
+          "index": 0,
+          "id": "da69a8f1-5429-4027-b653-e78af4798ff2",
+          "uiName": "Santhosham",
+          "defaultText": "Santhosham",
+          "fontEdit": true,
+          "fontSizeEdit": true,
+          "fauxStyleEdit": true,
+          "defaultFont": "Coolvetica-Regular",
+          "defaultFontSize": 91
+        }
+      ],
+      "usedFonts": [
+        "Coolvetica-Regular"
+      ]
+    },
+    {
+      "id": "premium-text-slide-collide",
+      "name": "Slide Collide",
+      "category": "Premium text",
+      "file": "Premium text/Slide Collide.mogrt",
+      "thumb": "thumbs/premium-text-slide-collide.png",
+      "sizeBytes": 597238,
+      "engine": "ae",
+      "apiVersion": "2.2",
+      "width": 1920,
+      "height": 1080,
+      "aspect": "16:9",
+      "fps": 60,
+      "durationSec": 3.833,
+      "responsiveTime": true,
+      "devanagariReady": false,
+      "textFieldCount": 2,
+      "splitMode": "contrast",
+      "textFields": [
+        {
+          "index": 0,
+          "id": "66353d04-431d-4cbe-8ed5-6d72be8df7d6",
+          "uiName": "Slide 2",
+          "defaultText": "Slide",
+          "fontEdit": true,
+          "fontSizeEdit": true,
+          "fauxStyleEdit": true,
+          "defaultFont": "Coolvetica-Regular",
+          "defaultFontSize": 91
+        },
+        {
+          "index": 1,
+          "id": "6f47aaaf-f5d1-4d65-a923-8a6d44bc1df0",
+          "uiName": "Collide",
+          "defaultText": "Collide",
+          "fontEdit": true,
+          "fontSizeEdit": true,
+          "fauxStyleEdit": true,
+          "defaultFont": "Vivaldii",
+          "defaultFontSize": 91
+        }
+      ],
+      "usedFonts": [
+        "Coolvetica-Regular",
+        "Vivaldii"
+      ]
+    },
+    {
+      "id": "premium-text-spinning-butter",
+      "name": "Spinning Butter",
+      "category": "Premium text",
+      "file": "Premium text/Spinning Butter.mogrt",
+      "thumb": "thumbs/premium-text-spinning-butter.png",
+      "sizeBytes": 508992,
+      "engine": "ae",
+      "apiVersion": "2.2",
+      "width": 1920,
+      "height": 1080,
+      "aspect": "16:9",
+      "fps": 60,
+      "durationSec": 3.833,
+      "responsiveTime": true,
+      "devanagariReady": false,
+      "textFieldCount": 2,
+      "splitMode": "balanced",
+      "textFields": [
+        {
+          "index": 0,
+          "id": "20b58928-c924-46de-9346-067582fde840",
+          "uiName": "Spinning",
+          "defaultText": "Spinning",
+          "fontEdit": true,
+          "fontSizeEdit": true,
+          "fauxStyleEdit": true,
+          "defaultFont": "Coolvetica-Regular",
+          "defaultFontSize": 91
+        },
+        {
+          "index": 1,
+          "id": "b13768c1-3afc-4b12-9f74-2c5197331c7e",
+          "uiName": "Butter",
+          "defaultText": "Butter",
+          "fontEdit": true,
+          "fontSizeEdit": true,
+          "fauxStyleEdit": true,
+          "defaultFont": "Coolvetica-Regular",
+          "defaultFontSize": 91
+        }
+      ],
+      "usedFonts": [
+        "Coolvetica-Regular"
+      ]
+    },
+    {
+      "id": "premium-text-zoom-in",
+      "name": "Zoom In",
+      "category": "Premium text",
+      "file": "Premium text/Zoom In.mogrt",
+      "thumb": "thumbs/premium-text-zoom-in.png",
+      "sizeBytes": 921141,
+      "engine": "ae",
+      "apiVersion": "2.2",
+      "width": 1920,
+      "height": 1080,
+      "aspect": "16:9",
+      "fps": 29.97,
+      "durationSec": 3.604,
+      "responsiveTime": true,
+      "devanagariReady": false,
+      "textFieldCount": 1,
+      "splitMode": "single",
+      "textFields": [
+        {
+          "index": 0,
+          "id": "c0041b9c-251a-48f3-80fe-36fce2702622",
+          "uiName": "Zoomin",
+          "defaultText": "Zoomin",
+          "fontEdit": true,
+          "fontSizeEdit": true,
+          "fauxStyleEdit": true,
+          "defaultFont": "Poppins-ExtraBold",
+          "defaultFontSize": 211
+        }
+      ],
+      "usedFonts": [
+        "Poppins-ExtraBold"
+      ]
+    },
+    {
+      "id": "premium-text-cracked",
+      "name": "cracked",
+      "category": "Premium text",
+      "file": "Premium text/cracked.mogrt",
+      "thumb": "thumbs/premium-text-cracked.png",
+      "sizeBytes": 2022505,
+      "engine": "ae",
+      "apiVersion": "2.2",
+      "width": 1920,
+      "height": 1080,
+      "aspect": "16:9",
+      "fps": 60,
+      "durationSec": 12.333,
+      "responsiveTime": true,
+      "devanagariReady": false,
+      "textFieldCount": 1,
+      "splitMode": "single",
+      "textFields": [
+        {
+          "index": 0,
+          "id": "703ac11a-6f0c-4659-af1e-75b695f909c3",
+          "uiName": "TXT",
+          "defaultText": "cracked",
+          "fontEdit": true,
+          "fontSizeEdit": true,
+          "fauxStyleEdit": true,
+          "defaultFont": "Coolvetica-Regular",
+          "defaultFontSize": 115
+        }
+      ],
+      "usedFonts": [
+        "Coolvetica-Regular"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bol Studio Captions</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">B</span>
+        <div>
+          <div class="brand-name">bol.studio</div>
+          <div class="brand-sub">Local Premiere Engine</div>
+        </div>
+      </div>
+      <button id="engineStatusBtn" class="status-pill" type="button" title="Click to retry or inspect local engine">
+        <span class="status-dot"></span>
+        <span id="engineStatusText">Starting…</span>
+      </button>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="captions" role="tab" type="button">Captions</button>
+      <button class="tab-btn" data-tab="styles" role="tab" type="button">Style &amp; Font</button>
+      <button class="tab-btn" data-tab="models" role="tab" type="button">Models</button>
+    </nav>
+
+    <main class="body">
+      <div id="updateBanner" class="notice ok hidden" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <span id="updateBannerText">Update available</span>
+        <button id="updateDownloadBtn" class="btn sm primary" type="button">Update</button>
+      </div>
+      <div id="globalNotice" class="notice hidden"></div>
+
+      <!-- TAB 1: CAPTIONS -->
+      <section id="tab-captions" class="tab-pane active">
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Selected Clip</span>
+            <button id="refreshClipBtn" class="btn sm" type="button">Refresh</button>
+          </div>
+          <div id="clipName" class="clip-name">No clip selected yet</div>
+          <div id="clipMeta" class="meta-row">
+            <span class="chip">Select a clip in Premiere</span>
+          </div>
+          <div id="clipWarnings" class="notice warn hidden"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Generation Settings</span>
+            <span id="activeModelChip" class="chip">No model</span>
+          </div>
+          <div class="grid-2">
+            <label class="field">
+              Words per caption
+              <select id="wordsPerPageSelect">
+                <option value="1">1 word</option>
+                <option value="2">2 words</option>
+                <option value="3" selected>3 words</option>
+                <option value="4">4 words</option>
+                <option value="5">5 words</option>
+                <option value="6">6 words</option>
+                <option value="7">7 words</option>
+              </select>
+            </label>
+            <label class="field">
+              Active Style
+              <input id="activeStyleDisplay" type="text" readonly value="Select in Style tab" />
+            </label>
+          </div>
+          <label class="field">
+            Glossary / Brand words (comma separated)
+            <input id="glossaryInput" type="text" placeholder="e.g. Bol Studio, Hinglish, Premiere" />
+          </label>
+          <button id="generateBtn" class="btn primary full" type="button">Generate Captions</button>
+
+          <div id="jobProgressWrap" class="progress-wrap hidden">
+            <div class="card-head">
+              <span id="jobStageText" class="secondary">Working…</span>
+              <button id="cancelJobBtn" class="btn sm danger" type="button">Cancel</button>
+            </div>
+            <div class="progress-track">
+              <div id="jobProgressBar" class="progress-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Generated Captions (<span id="captionCount">0</span>)</span>
+            <button id="regroupBtn" class="btn sm" type="button" disabled>Re-group</button>
+          </div>
+          <div id="captionSelectBar" class="select-bar hidden">
+            <span id="selectedCountChip" class="chip good">0 selected</span>
+            <div class="row" style="gap: 4px;">
+              <button id="selectAllBtn" class="btn sm" type="button">All</button>
+              <button id="selectNoneBtn" class="btn sm" type="button">None</button>
+            </div>
+          </div>
+          <div id="captionsEmpty" class="muted">
+            Select a clip, make sure a model is downloaded in <strong>Models</strong>, then click <strong>Generate Captions</strong>.
+          </div>
+          <div id="captionsList" class="captions-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: STYLE & FONT (Motion/style locked inside MOGRT) -->
+      <section id="tab-styles" class="tab-pane">
+        <div id="styleTargetNotice" class="notice hidden"></div>
+        <div class="notice">
+          AE MOGRTs keep motion/glow locked with <strong>Text + Font</strong> editable in Premiere’s Properties panel. Built-in <strong>Alpha .mov</strong> styles (like <strong>White Pill</strong>) render locally with exact word-by-word timing — edit text in Bol Studio and re-add anytime.
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Font Override</span>
+            <button id="readMogrtBtn" class="btn sm" type="button">Read Selected</button>
+          </div>
+          <label class="field">
+            <span id="fontField1Label">Choose font (PostScript name)</span>
+            <select id="fontSelect"></select>
+          </label>
+          <label id="fontField2Wrap" class="field hidden">
+            <span id="fontField2Label">Field 2 font (leaves dual-font pairing intact by default)</span>
+            <select id="fontSelect2"></select>
+          </label>
+          <label class="field">
+            Or type any installed PostScript font name (applies to Field 1)
+            <input id="customFontInput" type="text" placeholder="e.g. Poppins-Bold, Montserrat-Black" />
+          </label>
+          <button id="applyFontSelectedBtn" class="btn sm full" type="button">Apply Font to Selected Timeline MOGRTs</button>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">MOGRT Templates (<span id="templateCount">0</span>)</span>
+            <button id="syncStylesBtn" class="btn sm" type="button" title="Check R2 CDN for newly added styles">Sync</button>
+          </div>
+          <div class="filter-pills" id="templateFilters">
+            <button class="pill-btn active" data-filter="all" type="button">All</button>
+            <button class="pill-btn" data-filter="overlay" type="button">Overlay</button>
+            <button class="pill-btn" data-filter="9:16" type="button">9:16</button>
+            <button class="pill-btn" data-filter="16:9" type="button">16:9</button>
+            <button class="pill-btn" data-filter="1" type="button">1-Line</button>
+            <button class="pill-btn" data-filter="2" type="button">2-Line</button>
+          </div>
+          <div id="templateGrid" class="template-grid"></div>
+          <div class="notice warn">
+            These 8 MOGRTs have <code>enableMenaIndic: false</code> — great for <strong>Roman Hinglish &amp; English</strong>; Devanagari Hindi matras may mis-shape on these specific templates.
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: MODELS -->
+      <section id="tab-models" class="tab-pane">
+        <div class="notice">
+          Models download once to your computer and run <strong>100% locally offline</strong>. Currently pulling pinned checkpoints from Hugging Face (switch to Cloudflare R2 anytime via <code>models.config.json</code>).
+        </div>
+        <div id="modelsList" class="card" style="gap: 10px;">
+          <div class="muted">Loading model catalog…</div>
+        </div>
+        <div class="card">
+          <span class="card-title">Shared Local Models Folder</span>
+          <div id="modelsDirBox" class="path-box">—</div>
+          <div class="muted">Plugin updates never delete or re-download files stored here.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="grid-2">
+        <button id="addMogrtsBtn" class="btn primary" type="button" disabled>Add MOGRTs</button>
+        <button id="addSrtBtn" class="btn" type="button" disabled>Add SRT Track</button>
+      </div>
+      <div id="footerHint" class="muted">Motion &amp; style locked · Edit Text &amp; Font anytime</div>
+    </footer>
+  </div>
+
+  <script src="./lib/CSInterface.js"></script>
+  <script src="./js/fonts.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

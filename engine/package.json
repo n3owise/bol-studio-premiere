@@ -1,0 +1,18 @@
+{
+  "name": "bol-studio-premiere-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-only Hinglish transcription engine for the Bol Studio Premiere Pro plugin (zero Python, zero cloud inference).",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/engine.test.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "sherpa-onnx-node": "2.0.4"
+  }
+}

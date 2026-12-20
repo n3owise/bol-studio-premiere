@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "currentVersion": "0.1.0",
+  "githubRepo": "n3owise/bol-studio-premiere",
+  "r2": {
+    "bucketName": "bol-studio-premiere",
+    "publicBaseUrl": ""
+  },
+  "urls": {
+    "latestManifest": "",
+    "stylesManifest": "",
+    "modelsConfig": ""
+  },
+  "note": "After creating your Cloudflare R2 bucket and enabling a public domain (e.g. https://cdn.bol.studio), fill publicBaseUrl and run: node premiere-plugin/scripts/publish-r2.mjs --set-urls. Leave urls empty to run completely standalone without update/style polling."
+}
