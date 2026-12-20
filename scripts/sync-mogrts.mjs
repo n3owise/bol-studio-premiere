@@ -84,7 +84,9 @@ function main() {
     for (const srcPath of files) {
       const fileName = basename(srcPath);
       const destPath = join(destDir, fileName);
-      copyFileSync(srcPath, destPath);
+      if (resolve(srcPath) !== resolve(destPath)) {
+        copyFileSync(srcPath, destPath);
+      }
 
       let id = slugify(`${category}-${fileName}`);
       if (usedIds.has(id)) {

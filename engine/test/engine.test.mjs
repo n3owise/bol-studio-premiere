@@ -42,10 +42,10 @@ test('models.config.json has pinned SHA-256 and supports R2 baseUrl override', (
   }
 });
 
-test('MOGRT manifest contains all 8 verified AE MOGRTs with fontEdit enabled', () => {
+test('MOGRT manifest contains all 9 verified AE MOGRTs including White Pill', () => {
   const manifest = loadMogrtManifest();
-  assert.equal(manifest.count, 8);
-  assert.equal(manifest.templates.length, 8);
+  assert.equal(manifest.count, 9);
+  assert.equal(manifest.templates.length, 9);
   for (const t of manifest.templates) {
     assert.equal(t.engine, 'ae', `${t.name} must be AE`);
     assert.ok(existsSync(t.absolutePath), `Missing MOGRT file: ${t.absolutePath}`);
@@ -58,6 +58,10 @@ test('MOGRT manifest contains all 8 verified AE MOGRTs with fontEdit enabled', (
   const rock = manifest.templates.find(t => t.id === 'premium-text-rock-solidance');
   assert.equal(rock.splitMode, 'contrast');
   assert.equal(rock.textFieldCount, 2);
+  const wp = manifest.templates.find(t => t.id === 'premium-text-white-pill');
+  assert.ok(wp, 'White Pill MOGRT must be present');
+  assert.equal(wp.engine, 'ae');
+  assert.equal(wp.textFields[0].uiName, 'Caption Text');
 });
 
 test('tokensToWords groups Whisper subwords and preserves punctuation', () => {
@@ -270,9 +274,10 @@ test('local engine HTTP API serves health, templates, thumbs, regroup, srt and b
 
     const tpl = await (await fetch(`${base}/api/templates`)).json();
     assert.equal(tpl.count, 9);
-    assert.equal(tpl.templates[0].id, 'bol-white-pill');
-    assert.equal(tpl.templates[0].kind, 'overlay');
-    const pillThumb = await fetch(`${base}/api/thumbs/builtin-white-pill.png`);
+    const wp = tpl.templates.find(t => t.id === 'premium-text-white-pill');
+    assert.ok(wp, 'White Pill MOGRT should be returned by /api/templates');
+    assert.equal(wp.engine, 'ae');
+    const pillThumb = await fetch(`${base}/api/thumbs/premium-text-white-pill.png`);
     assert.equal(pillThumb.status, 200);
     assert.equal(pillThumb.headers.get('content-type'), 'image/png');
 
@@ -482,7 +487,7 @@ test('updater compares semver, detects available release, and syncs remote style
     const synced = await syncRemoteStyles(`${base}/styles.json`);
     assert.equal(synced.addedCount, 1);
     const merged = loadMogrtManifest();
-    assert.equal(merged.count, 9);
+    assert.equal(merged.count, 10);
     assert.ok(merged.templates.some(t => t.id === 'remote-test-style' && t.source === 'remote'));
   } finally {
     srv.close();

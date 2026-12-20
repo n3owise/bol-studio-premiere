@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T10:54:09.968Z",
-  "count": 8,
+  "generatedAt": "2026-12-20T19:59:13.624Z",
+  "count": 9,
   "templates": [
     {
       "id": "premium-text-coovetica-waving-of",
@@ -268,6 +268,41 @@
       ],
       "usedFonts": [
         "Coolvetica-Regular"
+      ]
+    },
+    {
+      "id": "premium-text-white-pill",
+      "name": "White Pill",
+      "category": "Premium text",
+      "file": "Premium text/White Pill.mogrt",
+      "thumb": "thumbs/premium-text-white-pill.png",
+      "sizeBytes": 50681,
+      "engine": "ae",
+      "apiVersion": "2.3",
+      "width": 1080,
+      "height": 1920,
+      "aspect": "9:16",
+      "fps": 30,
+      "durationSec": 6,
+      "responsiveTime": false,
+      "devanagariReady": false,
+      "textFieldCount": 1,
+      "splitMode": "single",
+      "textFields": [
+        {
+          "index": 0,
+          "id": "e0a6dd62-d1fd-40dc-a1cc-80a9e674303c",
+          "uiName": "Caption Text",
+          "defaultText": "aaj kamaal trick",
+          "fontEdit": true,
+          "fontSizeEdit": true,
+          "fauxStyleEdit": true,
+          "defaultFont": "Poppins-Bold",
+          "defaultFontSize": 64
+        }
+      ],
+      "usedFonts": [
+        "Poppins-Bold"
       ]
     },
     {

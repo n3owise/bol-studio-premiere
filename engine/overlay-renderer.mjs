@@ -9,42 +9,8 @@ import { createCanvas, GlobalFonts } from '@napi-rs/canvas';
 import { findFfmpeg } from './audio.mjs';
 import { getDataDir, PLUGIN_ROOT } from './config.mjs';
 
-export const BUILTIN_OVERLAY_TEMPLATES = [
-  {
-    id: 'bol-white-pill',
-    name: 'White Pill',
-    category: 'Built-in',
-    kind: 'overlay',
-    file: null,
-    thumb: 'thumbs/builtin-white-pill.png',
-    sizeBytes: 0,
-    engine: 'canvas-prores',
-    apiVersion: '1.0',
-    width: 1080,
-    height: 1920,
-    aspect: 'Any',
-    fps: 30,
-    durationSec: 0,
-    responsiveTime: true,
-    devanagariReady: true,
-    textFieldCount: 1,
-    splitMode: 'single',
-    textFields: [
-      {
-        index: 0,
-        id: 'text',
-        uiName: 'Caption Text',
-        defaultText: 'White Pill',
-        fontEdit: true,
-        fontSizeEdit: false,
-        fauxStyleEdit: false,
-        defaultFont: 'DM Sans',
-        defaultFontSize: 54,
-      },
-    ],
-    usedFonts: [],
-  },
-];
+// White Pill is now shipped as a native editable AE MOGRT (mogrts/Premium text/White Pill.mogrt).
+export const BUILTIN_OVERLAY_TEMPLATES = [];
 
 export function getRendersDir() {
   const dir = join(getDataDir(), 'renders');
