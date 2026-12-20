@@ -62,14 +62,10 @@
 
   textLayer.property('ADBE Transform Group').property('ADBE Position').setValue([COMP_W / 2, COMP_H * POS_Y_RATIO]);
 
-  // Smooth master fade in (0.18s) and fade out (0.14s)
-  var fadeExpr =
-    'var tIn = easeOut(time - inPoint, 0, 0.18, 0, 100);\n' +
-    'var tOut = easeIn(outPoint - time, 0, 0.14, 0, 100);\n' +
-    'Math.min(tIn, tOut);';
-  textLayer.property('ADBE Transform Group').property('ADBE Opacity').expression = fadeExpr;
+  // Instant visibility (100% opacity immediately — built for fast-paced voiceovers)
+  textLayer.property('ADBE Transform Group').property('ADBE Opacity').setValue(100);
 
-  // Word-by-word slow reveal Text Animator (Opacity + subtle upward drift)
+  // Word-by-word instant reveal Text Animator (no slow fade or lag)
   var animators = textLayer.property('ADBE Text Properties').property('ADBE Text Animators');
   var animator = animators.addProperty('ADBE Text Animator');
   animator.name = 'Word By Word Reveal';
@@ -77,21 +73,20 @@
   var animProps = animator.property('ADBE Text Animator Properties');
   var animOpacity = animProps.addProperty('ADBE Text Opacity');
   animOpacity.setValue(0);
-  var animPos = animProps.addProperty('ADBE Text Position 3D');
-  animPos.setValue([0, 16, 0]);
 
   var selectors = animator.property('ADBE Text Selectors');
   var selector = selectors.addProperty('ADBE Text Selector');
   var advanced = selector.property('ADBE Text Range Advanced');
   // 3 = Words (1=Chars, 2=Chars excl spaces, 3=Words, 4=Lines)
   try { advanced.property('ADBE Text Range Type2').setValue(3); } catch (e) {}
-  try { advanced.property('ADBE Text Selector Smoothness').setValue(55); } catch (e) {}
+  // 0% smoothness = crisp instant snap per word (no sluggish opacity ramp)
+  try { advanced.property('ADBE Text Selector Smoothness').setValue(0); } catch (e) {}
 
   var startProp = selector.property('ADBE Text Percent Start');
   startProp.expression =
-    'var dur = Math.max(0.6, outPoint - inPoint - 0.3);\n' +
-    'var revealEnd = 0.12 + Math.min(2.4, dur * 0.65);\n' +
-    'linear(time - inPoint, 0.12, revealEnd, 0, 100);';
+    'var dur = Math.max(0.2, outPoint - inPoint);\n' +
+    'var revealDur = Math.max(0.18, dur * 0.85);\n' +
+    'linear(time - inPoint, 0, revealDur, 0, 100);';
 
   // 2. Create auto-sizing rounded white pill background shape behind text
   var bgLayer = comp.layers.addShape();
@@ -115,7 +110,7 @@
   fill.property('ADBE Vector Fill Color').setValue([1, 1, 1, 1]);
 
   bgLayer.property('ADBE Transform Group').property('ADBE Position').setValue([COMP_W / 2, COMP_H * POS_Y_RATIO]);
-  bgLayer.property('ADBE Transform Group').property('ADBE Opacity').expression = fadeExpr;
+  bgLayer.property('ADBE Transform Group').property('ADBE Opacity').setValue(100);
 
   // 3. Populate Essential Graphics Panel (ONLY Caption Text exposed)
   comp.motionGraphicsTemplateName = COMP_NAME;
